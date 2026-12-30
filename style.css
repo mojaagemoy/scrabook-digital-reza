@@ -1,0 +1,2196 @@
+:root {
+  --midnight: #17253e;
+  --pink: #d98b9c;
+  --paper: #f5efe5;
+  --blue: #096ca7;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: "Poppins", sans-serif;
+  background: var(--midnight);
+  overflow-x: hidden;
+}
+
+/* BACKGROUND */
+
+.sky-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(23, 37, 62, 0.35),
+      rgba(217, 139, 156, 0.2),
+      rgba(23, 37, 62, 0.65)
+    ),
+    url("assets/images/background.webp");
+
+  background-size: cover;
+  background-position: center;
+}
+
+/* SCENE */
+
+.scene {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 12px;
+}
+
+.edition-label {
+  color: #fff1e7;
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+/* FLIPBOOK */
+
+.book-wrapper {
+  width: 100%;
+  max-width: 960px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#book {
+  filter: drop-shadow(15px 20px 25px rgba(0, 0, 0, 0.3));
+}
+
+.page {
+  position: absolute;
+  overflow: hidden;
+  color: var(--midnight);
+  background: var(--paper);
+}
+
+/* HARDCOVER */
+
+.hardcover {
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 255, 255, 0.015) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(135deg, #30486a, #17253e);
+
+  color: var(--paper);
+  padding: 5% 5% 5% 7%;
+
+  box-shadow: inset 8px 0 12px rgba(0, 0, 0, 0.25);
+
+  border-radius: 3px 8px 8px 3px;
+}
+
+.cover-border {
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgba(217, 139, 156, 0.65);
+  padding: 5% 4%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+
+  text-align: center;
+}
+
+.cover-label {
+  color: var(--pink);
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+
+.cover-border h3 {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 3px;
+}
+
+.cover-border h1 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(24px, 5vw, 42px);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.cover-border h1 em {
+  display: block;
+  color: var(--pink);
+}
+
+.cover-photo {
+  width: 92%;
+  height: 34%;
+
+  background: url("assets/images/cover.webp") center / cover no-repeat;
+
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.subtitle {
+  font-family: "Playfair Display", serif;
+  font-size: 12px;
+  font-style: italic;
+  color: #e8b7c9;
+}
+
+.volume {
+  font-family: "Playfair Display", serif;
+  font-size: 23px;
+  letter-spacing: 4px;
+  color: var(--pink);
+}
+
+.birthday-date {
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+/* INSIDE COVER */
+
+.inside-cover {
+  background: linear-gradient(135deg, #eadbe3, #d9b4c6);
+}
+
+.inside-text {
+  height: 100%;
+  padding: 10%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+  font-family: "Playfair Display", serif;
+  font-size: 17px;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+/* PAPER TEXTURE */
+
+.paper {
+  background-color: #f5efe5;
+
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(120, 100, 80, 0.018) 0px,
+    rgba(120, 100, 80, 0.018) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+
+.paper.--left {
+  box-shadow: inset -15px 0 20px -15px rgba(0, 0, 0, 0.3);
+}
+
+.paper.--right {
+  box-shadow: inset 15px 0 20px -15px rgba(0, 0, 0, 0.3);
+}
+
+.pink-paper {
+  background-color: #f0dce4;
+}
+
+/* PAGE CONTENT */
+
+.page-content {
+  height: 100%;
+  padding: 10% 10% 12%;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  gap: 14px;
+}
+
+.small-label {
+  color: #a36b83;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.page-content h2 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(23px, 4vw, 33px);
+  line-height: 1.2;
+}
+
+.page-content h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 20px;
+}
+
+.page-content p {
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.signature {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  color: #a36b83;
+}
+
+.page-number {
+  position: absolute;
+  bottom: 15px;
+  right: 20px;
+  font-size: 10px;
+}
+
+.page.--left .page-number {
+  right: auto;
+  left: 20px;
+}
+
+/* PROFILE */
+
+.portrait-placeholder {
+  width: 100%;
+  height: 32%;
+  min-height: 65px;
+  background: #c9d5e6;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-family: "Playfair Display", serif;
+  font-size: 45px;
+  color: #526b8d;
+}
+
+/* STARTER PACK */
+
+.starter-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.starter-grid div {
+  background: rgba(255, 255, 255, 0.5);
+  padding: 8px 4px;
+  border: 1px solid #e2c6d3;
+  border-radius: 5px;
+
+  text-align: center;
+  font-size: 9px;
+}
+
+.starter-grid span {
+  display: block;
+  font-size: 24px;
+  margin-bottom: 4px;
+}
+
+/* PHOTOGRAPHY */
+
+.editorial-photo {
+  width: 100%;
+  height: 45%;
+  min-height: 0;
+  object-fit: cover;
+}
+
+.photo-page img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-page::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(transparent 45%, rgba(23, 37, 62, 0.85));
+
+  pointer-events: none;
+}
+
+.photo-caption {
+  position: absolute;
+  bottom: 12%;
+  left: 10%;
+  right: 10%;
+  z-index: 1;
+  color: white;
+}
+
+.photo-caption span {
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+
+.photo-caption h2 {
+  margin-top: 8px;
+  font-family: "Playfair Display", serif;
+  font-size: 27px;
+  font-weight: 400;
+}
+
+.photo-page .page-number {
+  color: white;
+  z-index: 2;
+}
+
+/* TELEGRAM */
+
+.telegram-card {
+  padding: 15px;
+  background: #dce7f3;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.telegram-card small {
+  display: block;
+  margin-top: 4px;
+  color: #687d97;
+  font-size: 10px;
+}
+
+.chat-bubble {
+  background: white;
+  border-radius: 3px 10px 10px 10px;
+  padding: 10px;
+  margin-top: 15px;
+  font-size: 11px;
+}
+
+/* SPECIAL DATES */
+
+.date-card {
+  padding: 12px;
+  background: #e6bfce;
+  text-align: center;
+  border-radius: 5px;
+}
+
+.date-card strong {
+  display: block;
+  font-family: "Playfair Display", serif;
+  font-size: 34px;
+  font-weight: 400;
+}
+
+.date-card span {
+  font-size: 8px;
+  letter-spacing: 3px;
+}
+
+.date-card p {
+  font-size: 11px;
+}
+
+.blue-card {
+  background: #c9d8eb;
+}
+
+/* TEMPORARY ENVELOPE */
+
+.envelope-placeholder {
+  width: 85%;
+  aspect-ratio: 1.6;
+  margin: 15px auto;
+  background: #e6c0d0;
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  box-shadow: 3px 5px 12px #17253e22;
+}
+
+.envelope-placeholder::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #d8a6bc;
+  clip-path: polygon(0 0, 100% 0, 50% 65%);
+}
+
+.envelope-placeholder span {
+  z-index: 1;
+  background: #a95f80;
+  color: #f5efe5;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+
+  display: grid;
+  place-items: center;
+}
+
+/* BACK COVER */
+
+.back-cover .cover-border {
+  justify-content: space-around;
+}
+
+/* NAVIGATION */
+
+.book-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 28px;
+}
+
+.book-controls button {
+  padding: 11px 20px;
+
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 30px;
+
+  background: rgba(23, 37, 62, 0.45);
+  backdrop-filter: blur(12px);
+
+  color: white;
+  font-family: "Poppins", sans-serif;
+  font-size: 11px;
+
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.book-controls button:hover:not(:disabled) {
+  background: var(--pink);
+  transform: translateY(-2px);
+}
+
+.book-controls button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+#pageIndicator {
+  color: #f5efe5;
+  font-size: 10px;
+  min-width: 60px;
+  text-align: center;
+}
+
+.hint {
+  margin-top: 14px;
+  color: #f5efe5;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  text-align: center;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+  .scene {
+    padding: 18px 8px;
+  }
+
+  .edition-label {
+    font-size: 8px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+  }
+
+  .page-content {
+    gap: 9px;
+    padding: 9% 9% 12%;
+  }
+
+  .page-content p {
+    font-size: 11px;
+    line-height: 1.6;
+  }
+
+  .small-label {
+    font-size: 8px;
+  }
+
+  .cover-label {
+    font-size: 7px;
+  }
+
+  .cover-border h3 {
+    font-size: 10px;
+  }
+
+  .cover-border h1 {
+    font-size: 30px;
+  }
+
+  .book-controls {
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  .book-controls button {
+    padding: 10px 12px;
+    font-size: 10px;
+  }
+
+  .starter-grid span {
+    font-size: 20px;
+  }
+
+  .date-card {
+    padding: 8px;
+  }
+
+  .date-card strong {
+    font-size: 28px;
+  }
+}
+
+/* CENTER BOOK POSITION */
+
+#book {
+  transition: transform 0.8s cubic-bezier(0.65, 0.05, 0.36, 1);
+  transform: translateX(0);
+}
+
+#book.front-closed {
+  transform: translateX(-25%);
+}
+
+#book.back-closed {
+  transform: translateX(25%);
+}
+
+/* Posisi buku pada mode satu halaman */
+
+#book.single-page {
+  transform: translateX(0);
+}
+
+/* ==================================
+   REALISTIC BOOK DETAILS
+================================== */
+
+/* Bayangan buku */
+
+#book {
+  filter: drop-shadow(12px 20px 18px rgba(0, 0, 0, 0.35));
+}
+
+/* Tekstur hardcover berbahan kain */
+
+.hardcover {
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.035) 0px,
+      rgba(0, 0, 0, 0.035) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(135deg, #30486a, #17253e);
+
+  box-shadow:
+    inset 8px 0 12px rgba(0, 0, 0, 0.25),
+    inset 0 0 2px rgba(255, 255, 255, 0.3);
+}
+
+/* Ketebalan buku ketika tertutup */
+
+#book.front-closed .hardcover:not(.back-cover) {
+  box-shadow:
+    inset 8px 0 12px rgba(0, 0, 0, 0.25),
+    4px 4px 0 #eee5d7,
+    6px 6px 0 #c8bdad,
+    8px 8px 0 #eee5d7,
+    10px 10px 0 #17253e;
+}
+
+#book.back-closed .back-cover {
+  box-shadow:
+    inset -8px 0 12px rgba(0, 0, 0, 0.25),
+    -4px 4px 0 #eee5d7,
+    -6px 6px 0 #c8bdad,
+    -8px 8px 0 #eee5d7,
+    -10px 10px 0 #17253e;
+}
+
+/* Tekstur kertas */
+
+.paper {
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(120, 100, 80, 0.025) 0px,
+      rgba(120, 100, 80, 0.025) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    radial-gradient(
+      ellipse at center,
+      rgba(255, 255, 255, 0.3),
+      rgba(120, 90, 60, 0.06)
+    );
+}
+
+/* Lipatan halaman sebelah kiri */
+
+.paper.--left {
+  box-shadow:
+    inset -22px 0 25px -15px rgba(65, 45, 35, 0.28),
+    inset 0 0 15px rgba(120, 90, 60, 0.04);
+}
+
+/* Lipatan halaman sebelah kanan */
+
+.paper.--right {
+  box-shadow:
+    inset 22px 0 25px -15px rgba(65, 45, 35, 0.28),
+    inset 0 0 15px rgba(120, 90, 60, 0.04);
+}
+
+/* Bayangan bagian dalam hardcover */
+
+.inside-cover.--left {
+  box-shadow: inset -20px 0 25px -12px rgba(65, 35, 45, 0.25);
+}
+
+.inside-cover.--right {
+  box-shadow: inset 20px 0 25px -12px rgba(65, 35, 45, 0.25);
+}
+
+/* Bingkai foto pada cover */
+
+.cover-photo {
+  box-shadow:
+    0 3px 8px rgba(0, 0, 0, 0.2),
+    inset 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* ==================================
+   INTERACTIVE PHOTO GALLERY
+================================== */
+
+.photo-button {
+  position: relative;
+  border: none;
+  padding: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.editorial-button {
+  display: block;
+  width: 100%;
+  height: 45%;
+  min-height: 0;
+  flex-shrink: 0;
+}
+
+.editorial-button .editorial-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.fullscreen-photo-button {
+  position: absolute;
+  inset: 24px;
+  z-index: 3;
+}
+
+.photo-hint {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+
+  padding: 6px 10px;
+  border-radius: 20px;
+
+  background: rgba(23, 37, 62, 0.65);
+  color: white;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 9px;
+
+  pointer-events: none;
+}
+
+.photo-button:hover .photo-hint {
+  background: #a95f80;
+}
+
+/* PHOTO MODAL */
+
+.photo-modal {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(90vw, 850px);
+  max-height: 90dvh;
+
+  padding: 30px;
+  border: 1px solid #d98b9c66;
+  border-radius: 12px;
+
+  background: #17253e;
+  color: #f5efe5;
+
+  overflow: auto;
+  box-shadow: 0 20px 60px #0006;
+}
+
+.photo-modal::backdrop {
+  background: rgba(10, 15, 30, 0.85);
+  backdrop-filter: blur(10px);
+}
+
+.photo-modal[open] {
+  animation: photoAppear 0.4s ease;
+}
+
+.photo-modal-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.modal-label {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #d98b9c;
+}
+
+#modalImage {
+  display: block;
+  width: 100%;
+  max-height: 60dvh;
+  object-fit: contain;
+}
+
+#modalCaption {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(20px, 4vw, 28px);
+  font-style: italic;
+  font-weight: 400;
+  color: #f0dce4;
+}
+
+.photo-modal-content p {
+  font-size: 11px;
+  color: #c9d8eb;
+}
+
+.close-photo {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+
+  border: none;
+  background: transparent;
+  color: white;
+
+  font-size: 28px;
+  cursor: pointer;
+}
+
+@keyframes photoAppear {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 600px) {
+  .photo-modal {
+    padding: 25px 15px;
+  }
+
+  .modal-label {
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+}
+
+/* ==================================
+   SCRAPBOOK PHOTO COLLECTION
+================================== */
+
+.blue-paper {
+  background-color: #dce5f1;
+}
+
+.scrapbook-content {
+  position: relative;
+  gap: 12px;
+  padding: 9% 11% 12%;
+}
+
+.scrapbook-content h2 {
+  font-size: clamp(22px, 3vw, 29px);
+}
+
+/* POLAROID FRAME */
+
+.polaroid {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+
+  position: relative;
+  width: 85%;
+
+  padding: 7px 7px 9px;
+  margin: 6px auto;
+
+  background: #fffdf8;
+
+  box-shadow: 3px 5px 9px rgba(0, 0, 0, 0.15);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* Selotip di atas foto */
+
+.polaroid::before {
+  content: "";
+  position: absolute;
+
+  width: 65px;
+  height: 18px;
+
+  top: -9px;
+  left: 50%;
+
+  background: rgba(217, 139, 156, 0.45);
+  transform: translateX(-50%) rotate(-5deg);
+
+  z-index: 2;
+  pointer-events: none;
+}
+
+.polaroid img {
+  display: block;
+
+  width: 100%;
+  aspect-ratio: 1.8;
+
+  object-fit: cover;
+
+  pointer-events: none;
+}
+
+.polaroid-caption {
+  padding: 9px 2px 2px;
+
+  font-family: "Playfair Display", serif;
+  font-size: 11px;
+  font-style: italic;
+
+  color: #526b8d;
+  text-align: center;
+
+  pointer-events: none;
+}
+
+/* Posisi foto */
+
+.polaroid-left {
+  transform: rotate(-5deg);
+  margin-left: 2%;
+}
+
+.polaroid-right {
+  transform: rotate(4deg);
+  margin-right: 0;
+}
+
+.polaroid-large {
+  width: 87%;
+  transform: rotate(-3deg);
+  margin: 14px auto;
+}
+
+.polaroid-large img {
+  aspect-ratio: 1 / 1;
+}
+
+.polaroid:hover {
+  transform: rotate(0deg) scale(1.03);
+  box-shadow: 5px 8px 15px rgba(0, 0, 0, 0.2);
+}
+
+.scrapbook-note {
+  text-align: center;
+}
+
+/* RESPONSIVE SCRAPBOOK */
+
+@media (max-width: 600px) {
+  .scrapbook-content {
+    gap: 7px;
+  }
+
+  .polaroid {
+    padding: 5px;
+    width: 79%;
+    margin-top: 4px;
+    margin-bottom: 4px;
+  }
+
+  .polaroid-caption {
+    font-size: 9px;
+    padding-top: 5px;
+  }
+
+  .polaroid::before {
+    width: 45px;
+    height: 13px;
+    top: -7px;
+  }
+
+  .polaroid-large img {
+    aspect-ratio: 1.2;
+  }
+}
+
+/* ==================================
+   MINIMALIST SCRAPBOOK REFINEMENT
+================================== */
+
+.scrapbook-content {
+  padding: 12% 12% 14%;
+  gap: 12px;
+  justify-content: center;
+}
+
+.scrapbook-content h2 {
+  font-size: clamp(19px, 3vw, 26px);
+  line-height: 1.2;
+}
+
+.scrapbook-content .small-label {
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+
+/* Ukuran polaroid */
+
+.scrapbook-page .polaroid {
+  width: 72%;
+  padding: 6px 6px 8px;
+  margin: 5px auto;
+}
+
+.scrapbook-page .polaroid img {
+  aspect-ratio: 2 / 1;
+}
+
+/* Posisi foto kiri */
+
+.scrapbook-page .polaroid-left {
+  transform: rotate(-3deg);
+  margin-left: 5%;
+}
+
+/* Posisi foto kanan */
+
+.scrapbook-page .polaroid-right {
+  transform: rotate(3deg);
+  margin-right: 3%;
+}
+
+/* Polaroid tunggal */
+
+.scrapbook-page .polaroid-large {
+  width: 76%;
+  transform: rotate(-2deg);
+  margin: 12px auto;
+}
+
+.scrapbook-page .polaroid-large img {
+  aspect-ratio: 4 / 3;
+}
+
+/* Caption */
+
+.scrapbook-page .polaroid-caption {
+  font-size: 10px;
+  padding-top: 7px;
+}
+
+.scrapbook-content p {
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.scrapbook-note {
+  margin-top: 5px;
+  text-align: center;
+}
+
+/* Selotip */
+
+.scrapbook-page .polaroid::before {
+  width: 48px;
+  height: 14px;
+  top: -7px;
+}
+
+.scrapbook-page .polaroid:hover {
+  transform: rotate(0deg) scale(1.03);
+}
+
+/* Tampilan HP */
+
+@media (max-width: 600px) {
+  .scrapbook-content {
+    padding: 10% 10% 13%;
+    gap: 8px;
+  }
+
+  .scrapbook-content h2 {
+    font-size: 21px;
+  }
+
+  .scrapbook-content p {
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
+  .scrapbook-page .polaroid {
+    width: 70%;
+  }
+
+  .scrapbook-page .polaroid-caption {
+    font-size: 8px;
+  }
+}
+
+/* FIX PAGE FLIP ANIMATION */
+
+#book .stf__item {
+  position: absolute !important;
+}
+
+/* ==================================
+   OUR STORY CHAPTER
+================================== */
+
+.story-content {
+  padding: 12% 12% 14%;
+  gap: 13px;
+  justify-content: center;
+}
+
+.story-content h2 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(22px, 3vw, 29px);
+  line-height: 1.2;
+}
+
+.story-content p {
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.story-divider {
+  width: 40px;
+  height: 1px;
+  background: #b98098;
+  margin: 3px 0;
+  flex-shrink: 0;
+}
+
+.story-content .signature {
+  font-size: 15px;
+  line-height: 1.5;
+  color: #a36b83;
+}
+
+.anniversary-stamp {
+  text-align: center;
+  padding: 12px 0;
+  margin-top: 3px;
+
+  border-top: 1px solid #b9809855;
+  border-bottom: 1px solid #b9809855;
+}
+
+.anniversary-stamp strong {
+  display: block;
+
+  font-family: "Playfair Display", serif;
+  font-weight: 400;
+  font-size: 26px;
+
+  color: #a36b83;
+}
+
+.anniversary-stamp span {
+  display: block;
+  margin-top: 4px;
+
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-size: 12px;
+
+  color: #a36b83;
+}
+
+@media (max-width: 600px) {
+  .story-content {
+    padding: 9% 10% 12%;
+    gap: 8px;
+  }
+
+  .story-content h2 {
+    font-size: 21px;
+  }
+
+  .story-content p {
+    font-size: 10px;
+    line-height: 1.6;
+  }
+
+  .story-content .signature {
+    font-size: 12px;
+  }
+
+  .anniversary-stamp {
+    padding: 7px 0;
+  }
+
+  .anniversary-stamp strong {
+    font-size: 21px;
+  }
+}
+/* ==================================
+   INTERACTIVE BIRTHDAY ENVELOPE
+================================== */
+
+.interactive-envelope {
+  position: relative;
+
+  width: 85%;
+  max-width: 270px;
+  aspect-ratio: 1.6;
+
+  margin: 30px auto 15px;
+
+  border: none;
+  background: #d8a6bc;
+
+  cursor: pointer;
+  perspective: 800px;
+
+  box-shadow: 4px 7px 15px #17253e26;
+}
+
+.interactive-envelope span {
+  pointer-events: none;
+}
+
+/* Kertas di dalam amplop */
+
+.envelope-paper {
+  position: absolute;
+  top: 8%;
+  left: 10%;
+
+  width: 80%;
+  height: 85%;
+
+  padding: 15px;
+  background: #fffdf5;
+
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  color: #a36b83;
+
+  transition: transform 0.6s ease 0.3s;
+}
+
+/* Bagian depan amplop */
+
+.envelope-pocket {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+
+  background: #efd0de;
+
+  clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+}
+
+/* Penutup amplop */
+
+.envelope-flap {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+
+  background: #d5a3ba;
+
+  clip-path: polygon(0 0, 100% 0, 50% 65%);
+
+  transform-origin: top center;
+  transition: transform 0.5s ease;
+}
+
+/* Segel berbentuk hati */
+
+.envelope-seal {
+  position: absolute;
+  top: 51%;
+  left: 50%;
+  z-index: 4;
+
+  transform: translate(-50%, -50%);
+
+  display: grid;
+  place-items: center;
+
+  width: 38px;
+  height: 38px;
+
+  border-radius: 50%;
+  background: #a95f80;
+  color: #fff5e7;
+
+  font-size: 18px;
+
+  transition: opacity 0.3s;
+}
+
+/* Animasi membuka amplop */
+
+.interactive-envelope.opened .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 0;
+}
+
+.interactive-envelope.opened .envelope-paper {
+  transform: translateY(-55%);
+}
+
+.interactive-envelope.opened .envelope-seal {
+  opacity: 0;
+}
+
+/* ==================================
+   BIRTHDAY LETTER MODAL
+================================== */
+
+.letter-modal {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+
+  width: min(90vw, 620px);
+  max-height: 88dvh;
+
+  padding: 40px;
+
+  border: 1px solid #d9c4bd;
+  border-radius: 5px;
+
+  background: #f5efe5;
+  color: #17253e;
+
+  overflow-y: auto;
+
+  box-shadow: 0 20px 60px #0005;
+}
+
+.letter-modal::backdrop {
+  background: rgba(23, 37, 62, 0.8);
+  backdrop-filter: blur(8px);
+}
+
+.letter-modal[open] {
+  animation: photoAppear 0.5s ease;
+}
+
+.birthday-letter {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.letter-date {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #a36b83;
+}
+
+.birthday-letter h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 32px;
+  line-height: 1.2;
+}
+
+.birthday-letter p {
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.birthday-letter .letter-signature {
+  font-family: "Playfair Display", serif;
+  font-size: 20px;
+  font-style: italic;
+  color: #a36b83;
+}
+
+.close-letter {
+  position: absolute;
+  top: 8px;
+  right: 15px;
+
+  border: none;
+  background: transparent;
+
+  color: #a36b83;
+  font-size: 28px;
+
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .letter-modal {
+    padding: 28px 22px;
+  }
+
+  .birthday-letter h2 {
+    font-size: 26px;
+  }
+
+  .birthday-letter p {
+    font-size: 12px;
+  }
+}
+/* ==================================
+   ENVELOPE ANIMATION FIX
+================================== */
+
+.interactive-envelope {
+  width: 76%;
+  max-width: 240px;
+
+  margin: 92px auto 12px;
+
+  flex-shrink: 0;
+  overflow: visible;
+  isolation: isolate;
+  perspective: none;
+}
+
+/* Kertas surat */
+
+.envelope-paper {
+  top: 8%;
+  left: 10%;
+
+  width: 80%;
+  height: 85%;
+
+  z-index: 1;
+
+  border-radius: 2px;
+  box-shadow: 0 2px 5px #0001;
+
+  transition: transform 0.55s ease;
+}
+
+.envelope-pocket {
+  z-index: 2;
+}
+
+/* Penutup amplop */
+
+.envelope-flap {
+  z-index: 3;
+  transform: scaleY(1);
+  transform-origin: top center;
+
+  transition:
+    transform 0.45s ease 0.55s,
+    z-index 0s linear 0.55s;
+}
+
+/* Penutup terbuka terlebih dahulu */
+
+.interactive-envelope.opened .envelope-flap {
+  transform: scaleY(-1);
+  z-index: 0;
+
+  transition:
+    transform 0.45s ease,
+    z-index 0s linear 0.45s;
+}
+
+/* Setelah penutup terbuka, surat naik */
+
+.interactive-envelope.opened .envelope-paper {
+  transform: translateY(-58%);
+
+  transition: transform 0.65s ease 0.55s;
+}
+
+/* Segel menghilang */
+
+.interactive-envelope.opened .envelope-seal {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.5);
+
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+@media (max-width: 600px) {
+  .interactive-envelope {
+    width: 72%;
+    max-width: 210px;
+    margin-top: 75px;
+  }
+}
+
+.letter-modal[open] {
+  animation: letterReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes letterReveal {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(0.92);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+/* ==============================
+   OUR UNWRITTEN CHAPTERS
+================================ */
+
+.future-content h2,
+.adventure-content h2 {
+  font-size: 30px;
+  line-height: 1.15;
+  margin-bottom: 18px;
+}
+
+.future-content p {
+  font-size: 12px;
+  line-height: 1.8;
+  margin-bottom: 14px;
+}
+
+.future-line {
+  width: 40px;
+  height: 1px;
+  background: #b88e96;
+  margin: 18px 0;
+}
+
+/* ADVENTURE LIST */
+
+.adventure-paper {
+  background: linear-gradient(145deg, #e7edf3, #d4e0ec) !important;
+}
+
+.adventure-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 18px 0;
+}
+
+.adventure-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 0;
+  border: none;
+  border-bottom: 1px solid rgba(80, 100, 120, 0.15);
+  border-radius: 0;
+  background: transparent;
+  color: #354454;
+  font-family: "Poppins", sans-serif;
+  font-size: 11px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.adventure-check {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  border: 1px solid #8a9dac;
+  border-radius: 3px;
+  transition: 0.3s ease;
+}
+
+.adventure-item:hover {
+  color: #a47686;
+}
+
+.adventure-item.completed .adventure-check {
+  background: #b98c9c;
+  border-color: #b98c9c;
+}
+
+.adventure-item.completed .adventure-check::after {
+  content: "✓";
+  color: white;
+  font-size: 12px;
+}
+
+.adventure-item.completed span:last-child {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.adventure-content .signature {
+  margin-top: 18px;
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  .future-content h2,
+  .adventure-content h2 {
+    font-size: 24px;
+  }
+
+  .future-content p {
+    font-size: 11px;
+    line-height: 1.6;
+  }
+
+  .adventure-item {
+    font-size: 10px;
+    padding: 7px 0;
+  }
+}
+
+/* FIX FUTURE & ADVENTURE LAYOUT */
+
+#book .future-content,
+#book .adventure-content {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  box-sizing: border-box;
+  padding: 35px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  gap: 0;
+  transform: none;
+}
+
+#book .future-content h2,
+#book .adventure-content h2 {
+  font-size: 28px;
+  line-height: 1.2;
+  margin: 12px 0 0;
+}
+
+#book .future-line {
+  margin: 14px 0;
+  flex-shrink: 0;
+}
+
+#book .future-content p {
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 0 0 14px;
+}
+
+#book .adventure-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 5px 0 15px;
+}
+
+#book .adventure-item {
+  padding: 9px 0;
+  font-size: 11px;
+  min-height: 30px;
+}
+
+#book .adventure-content .signature {
+  margin: 10px 0 0;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  #book .future-content,
+  #book .adventure-content {
+    padding: 22px 24px;
+  }
+
+  #book .future-content h2,
+  #book .adventure-content h2 {
+    font-size: 23px;
+  }
+
+  #book .future-content p {
+    font-size: 10px;
+    margin-bottom: 9px;
+  }
+
+  #book .adventure-item {
+    padding: 6px 0;
+    font-size: 10px;
+    min-height: 24px;
+  }
+}
+/* ==================================
+   BIRTHDAY SPECIAL
+================================== */
+
+#book .birthday-content {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  padding: 35px 40px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  gap: 0;
+  transform: none;
+}
+
+#book .birthday-content h2 {
+  font-size: 30px;
+  line-height: 1.15;
+  margin: 14px 0 0;
+}
+
+#book .birthday-content p {
+  font-size: 12px;
+  line-height: 1.8;
+  margin: 0 0 15px;
+}
+
+.birthday-cake-page {
+  background: linear-gradient(145deg, #f0e0e8, #dfc3d3) !important;
+}
+
+#book .cake-content {
+  text-align: center;
+  align-items: center;
+}
+
+/* CAKE */
+
+.cake-scene {
+  position: relative;
+  width: 100%;
+  height: 245px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.birthday-cake {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 220px;
+  z-index: 2;
+}
+
+.birthday-candles {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+
+.number-candle {
+  position: relative;
+  font-family: "Playfair Display", serif;
+  font-size: 54px;
+  font-weight: 700;
+  line-height: 1;
+  color: #b87597;
+  -webkit-text-stroke: 1px #fff4f8;
+  text-shadow: 2px 2px 0 #9e6283;
+}
+
+/* CANDLE FLAME */
+
+.candle-flame {
+  position: absolute;
+  width: 11px;
+  height: 20px;
+  background: linear-gradient(to top, #f9dd89, #ffac4a, #e98b3d);
+  border-radius: 50% 50% 45% 45%;
+  top: -22px;
+  left: calc(50% - 5px);
+  box-shadow: 0 0 15px #ffc66b;
+  transform-origin: bottom;
+  animation: birthdayFlicker 0.8s infinite alternate;
+}
+
+@keyframes birthdayFlicker {
+  from {
+    transform: rotate(-7deg) scale(0.95);
+  }
+
+  to {
+    transform: rotate(7deg) scale(1.1);
+  }
+}
+
+.birthday-cake.blown .candle-flame {
+  opacity: 0;
+  animation: none;
+  transition: opacity 0.4s ease;
+}
+
+/* CAKE TIERS */
+
+.cake-tier {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px 12px 8px 8px;
+  box-shadow: inset 0 -5px 0 rgba(0, 0, 0, 0.06);
+}
+
+.cake-tier-top {
+  width: 115px;
+  height: 50px;
+  background: #adc5dd;
+}
+
+.cake-tier-bottom {
+  width: 180px;
+  height: 65px;
+  background: #dca6c1;
+}
+
+.cake-icing {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 17px;
+  background: #fff0f5;
+  border-radius: 0 0 45% 45%;
+}
+
+.cake-decoration {
+  position: absolute;
+  bottom: 9px;
+  left: 0;
+  width: 100%;
+  font-size: 17px;
+  color: #fff4f9;
+  letter-spacing: 3px;
+}
+
+.cake-plate {
+  width: 211px;
+  height: 12px;
+  background: #f8f1e8;
+  border-radius: 50%;
+  box-shadow: 0 6px 10px rgba(85, 49, 67, 0.15);
+}
+
+/* WISH BUTTON */
+
+#book .wish-message {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-size: 16px;
+  color: #9c6581;
+  min-height: 38px;
+}
+
+#book .wish-button {
+  padding: 10px 20px;
+  border: 1px solid #b6819a;
+  border-radius: 30px;
+  background: transparent;
+  color: #87566f;
+  font-family: "Poppins", sans-serif;
+  font-size: 11px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+#book .wish-button:hover {
+  background: #b6819a;
+  color: white;
+}
+
+/* CONFETTI */
+
+.confetti-area {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.birthday-confetti-piece {
+  position: absolute;
+  top: 0;
+  width: 6px;
+  height: 10px;
+  opacity: 0;
+  animation: birthdayConfetti 1.8s ease-out forwards;
+}
+
+@keyframes birthdayConfetti {
+  0% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(240px) rotate(540deg);
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  #book .birthday-content {
+    padding: 24px;
+  }
+
+  #book .birthday-content h2 {
+    font-size: 23px;
+  }
+
+  #book .birthday-content p {
+    font-size: 10px;
+    line-height: 1.6;
+    margin-bottom: 10px;
+  }
+
+  .cake-scene {
+    height: 185px;
+  }
+
+  .birthday-cake {
+    transform: scale(0.8);
+  }
+
+  #book .wish-message {
+    font-size: 13px;
+  }
+}
+
+#book .manual-blow {
+  margin-top: 10px;
+  padding: 3px;
+  border: none;
+  background: transparent;
+  color: #9c7890;
+  font-family: "Poppins", sans-serif;
+  font-size: 9px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+#book .manual-blow[hidden] {
+  display: none;
+}
+#book .wish-button,
+#book .manual-blow {
+  position: relative;
+  z-index: 20;
+  pointer-events: auto !important;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+#book .cake-scene,
+#book .birthday-cake,
+#book .confetti-area {
+  pointer-events: none;
+}
+/* =================================
+   OUR MEMORIES - FINAL SCRAPBOOK
+================================= */
+
+#book .memories-content {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  padding: 30px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+  transform: none;
+}
+
+#book .memories-content h2 {
+  font-size: 29px;
+  line-height: 1.15;
+  margin: 12px 0 20px;
+}
+
+.memories-gallery {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+.memory-polaroid {
+  position: relative;
+  width: 82%;
+  padding: 7px 7px 10px;
+  background: #fffdf8;
+  box-shadow: 3px 5px 12px rgba(40, 30, 40, 0.12);
+  transition: transform 0.3s ease;
+}
+
+/* Selotip polaroid */
+
+.memory-polaroid::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: calc(50% - 32px);
+  width: 64px;
+  height: 16px;
+  background: rgba(215, 159, 180, 0.55);
+  transform: rotate(-4deg);
+  z-index: 2;
+}
+
+.memory-left {
+  transform: rotate(-4deg);
+  align-self: flex-start;
+}
+
+.memory-right {
+  transform: rotate(4deg);
+  align-self: flex-end;
+}
+
+.memory-polaroid:hover {
+  transform: rotate(0deg) scale(1.03);
+  z-index: 3;
+}
+
+/* Tempat foto sementara */
+
+.memory-placeholder {
+  width: 100%;
+  height: 120px;
+  background: linear-gradient(145deg, #e3d8d5, #d9c3cf);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #aa8195;
+}
+
+.memory-placeholder span {
+  font-size: 28px;
+}
+
+.memory-placeholder small {
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.memory-polaroid img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  display: block;
+}
+
+.memory-caption {
+  display: block;
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-size: 11px;
+  text-align: center;
+  color: #8f7788;
+  margin-top: 7px;
+}
+
+#book .memories-content .signature {
+  margin: 24px 0 0;
+  font-size: 13px;
+}
+
+/* =================================
+   CLOSING PAGE
+================================= */
+
+#book .closing-content {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  padding: 35px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 20px;
+  transform: none;
+}
+
+.closing-heart {
+  font-size: 38px;
+  color: #b98a9e;
+  font-family: "Playfair Display", serif;
+}
+
+#book .closing-content h2 {
+  font-size: 30px;
+  line-height: 1.3;
+}
+
+#book .closing-content p {
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+#book .closing-content .signature {
+  font-size: 17px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  #book .memories-content {
+    padding: 20px 25px;
+  }
+
+  #book .memories-content h2 {
+    font-size: 23px;
+    margin-bottom: 15px;
+  }
+
+  .memories-gallery {
+    gap: 15px;
+  }
+
+  .memory-placeholder,
+  .memory-polaroid img {
+    height: 85px;
+  }
+
+  .memory-caption {
+    font-size: 9px;
+  }
+
+  #book .memories-content .signature {
+    font-size: 11px;
+    margin-top: 15px;
+  }
+
+  #book .closing-content h2 {
+    font-size: 23px;
+  }
+}
+
+html,
+body {
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
+/* FIX BACKGROUND MOBILE */
+@media (max-width: 900px) and (orientation: portrait) {
+  html,
+  body {
+    width: 100%;
+    height: 100svh;
+    overflow: hidden;
+  }
+
+  .sky-background {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100lvh;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transform: translateZ(0);
+    z-index: 0;
+  }
+
+  .scene {
+    position: relative;
+    z-index: 1;
+    height: 100svh;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    justify-content: safe center;
+  }
+}
